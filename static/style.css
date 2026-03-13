@@ -1,0 +1,101 @@
+/* Resets y Fondo */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #7b9ca5;
+    padding: 20px;
+}
+
+.main-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Secciones */
+.top-section, .bottom-section {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Para que sea responsivo */
+}
+
+/* Inputs de la parte superior */
+.row-1 {
+    display: flex;
+    width: 100%;
+    gap: 15px;
+}
+
+.input-control {
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* Label arriba del input para más limpieza */
+}
+
+.input-control label {
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.input-control input {
+    padding: 8px;
+    border: 1px solid #999;
+}
+
+/* Controles de la Orden (Tamaño e Ingredientes) */
+.order-controls {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+}
+
+fieldset {
+    flex: 1;
+    border: 1px solid #fff;
+    padding: 15px;
+}
+
+/* Tabla */
+.table-container {
+    flex: 2;
+}
+
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.summary-table th, .summary-table td {
+    border: 1px solid #999;
+    padding: 10px;
+    text-align: left;
+}
+
+/* Panel de Ventas */
+.sales-panel {
+    flex: 1;
+    background: #f8f8f8;
+    padding: 20px;
+    border: 2px solid #999;
+}
+
+/* Botones */
+.btn {
+    padding: 10px 20px;
+    cursor: pointer;
+    background: #e6e6e6;
+    border: 1px solid #999;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ccc;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 10px;
+}

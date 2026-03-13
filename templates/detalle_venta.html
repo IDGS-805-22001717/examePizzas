@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block container %}
+<div class="main-container">
+    <h2 style="color: white; text-align: center;">Cliente: {{ cliente }}</h2>
+    
+    <div class="table-container" style="margin-top: 20px;">
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Tamaño</th>
+                    <th>Ingredientes</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in detalles %}
+                <tr>
+                    <td>{{ item.tamano }}</td>
+                    <td>{{ item.ingredientes }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ item.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 20px;">
+            <a href="{{ url_for('reportes') }}" class="btn btn-quitar" style="text-decoration: none; display: inline-block;">
+                Volver a Reportes
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block container %}
+<div class="main-container">
+    <h2 style="color: white; text-align: center; margin-bottom: 20px;">Reporte de Ventas</h2>
+
+    <div class="bottom-section" style="display: flex; flex-direction: column; gap: 20px;">
+        
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+    
+    <div class="fieldset-style" style="flex: 1; min-width: 300px;">
+        <span class="legend-text">Consultar por Día</span>
+        <form method="POST" style="display: flex; gap: 10px; margin-top: 10px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <select name="dia" style="flex: 1; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+                <option value="lunes">Lunes</option>
+                <option value="martes">Martes</option>
+                <option value="miercoles">Miércoles</option>
+                <option value="jueves">Jueves</option>
+                <option value="viernes">Viernes</option>
+                <option value="sabado">Sábado</option>
+                <option value="domingo">Domingo</option>
+            </select>
+            <button type="submit" class="btn btn-agregar" style="width: auto; padding: 0 15px;">Buscar</button>
+        </form>
+    </div>
+
+    <div class="fieldset-style" style="flex: 1; min-width: 300px;">
+        <span class="legend-text">Consultar por Mes</span>
+        <form method="POST" style="display: flex; gap: 10px; margin-top: 10px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <select name="mes" style="flex: 1; padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+                <option value="1">Enero</option>
+                <option value="2">Febrero</option>
+                <option value="3">Marzo</option>
+                <option value="4">Abril</option>
+                <option value="5">Mayo</option>
+                <option value="6">Junio</option>
+                <option value="7">Julio</option>
+                <option value="8">Agosto</option>
+                <option value="9">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+            </select>
+            <button type="submit" class="btn btn-agregar" style="width: auto; padding: 0 15px;">Buscar</button>
+        </form>
+    </div>
+</div>
+
+        <div class="table-container">
+            <table class="summary-table">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Acciones</th> </tr>
+    </thead>
+    <tbody>
+        {% for venta in ventas %}
+        <tr>
+            <td>{{ venta.cliente_nombre }}</td>
+            <td>{{ venta.fecha }}</td>
+            <td>${{ venta.total }}</td>
+            <td>
+                <a href="{{ url_for('detalle_venta', id_pedido=venta.id_pedido) }}" class="btn btn-agregar">
+                    Ver Detalle
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+            
+            <div style="margin-top: 15px; text-align: right;">
+                <h3 style="color: #000000;">Total Acumulado: ${{ total_acumulado }}</h3>
+            </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+            <a href="{{ url_for('index') }}" class="btn btn-quitar" style="text-decoration: none; display: inline-block; text-align: center;">
+                Volver al Inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

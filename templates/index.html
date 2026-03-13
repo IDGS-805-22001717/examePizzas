@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+
+{% block container %}
+{% import "_macros.html" as macros %}
+
+<script>
+function syncData() {
+    // Sincroniza los datos del cliente a los campos ocultos del segundo formulario
+    document.getElementById('hidden_nombre').value = document.getElementsByName('nombre')[0].value;
+    document.getElementById('hidden_direccion').value = document.getElementsByName('direccion')[0].value;
+    document.getElementById('hidden_telefono').value = document.getElementsByName('telefono')[0].value;
+    document.getElementById('hidden_fecha').value = document.getElementsByName('fecha')[0].value;
+}
+</script>
+
+<div class="main-container">
+    <h2 style="color: white; text-align: center; margin-bottom: 20px;">Pizzería</h2>
+
+    <form method="POST" action="{{ url_for('index') }}">
+        {{ user_form.hidden_tag() }}
+        {{ pizza_form.hidden_tag() }}
+
+        <div class="top-section">
+            <div class="row-1">
+                <div class="input-control" >{{ macros.camposNuevos(user_form.nombre) }}</div>
+                <div class="input-control">{{ macros.camposNuevos(user_form.direccion) }}</div>
+                <div class="input-control">{{ macros.camposNuevos(user_form.telefono) }}</div>
+                
+            </div>
+
+            <div class="order-controls">
+                <fieldset>
+                    <legend>{{ pizza_form.tamano.label }}</legend>
+                    {% for subfield in pizza_form.tamano %}
+                        <div class="radio-option" style="margin-bottom: 5px;">
+                            {{ subfield }} {{ subfield.label }}
+                        </div>
+                    {% endfor %}
+                </fieldset>
+
+                <fieldset>
+                    <legend>Ingredientes</legend>
+                    <div class="check-option">{{ macros.camposNuevos(pizza_form.jamon) }}</div>
+                    <div class="check-option">{{ macros.camposNuevos(pizza_form.pina) }}</div>
+                    <div class="check-option">{{ macros.camposNuevos(pizza_form.champinon) }}</div>
+                </fieldset>
+
+                <div class="pizza-count" style="display: flex; flex-direction: column; justify-content: center; gap: 10px;">
+                    {{ macros.camposNuevos(pizza_form.num_pizzas, min="1", type="number") }}
+                    <button type="submit" name="accion" value="agregar" class="btn btn-agregar">
+                        Agregar Pizza
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <hr style="border: 1px dashed rgba(255,255,255,0.3); margin: 30px 0;">
+
+    <div class="bottom-section">
+        
+        <div class="table-container">
+            <form method="POST" id="form-carrito" action="{{ url_for('procesar_pedido') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                
+                <input type="hidden" name="nombre" id="hidden_nombre">
+                <input type="hidden" name="direccion" id="hidden_direccion">
+                <input type="hidden" name="telefono" id="hidden_telefono">
+                <input type="hidden" name="fecha" id="hidden_fecha">
+
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Sel.</th>
+                            <th>Tamaño</th>
+                            <th>Ingredientes</th>
+                            <th>Cant.</th>
+                            <th>SubTotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in carrito %}
+                        <tr>
+                            <td style="text-align: center;">
+                                <input type="radio" name="indice_quitar" value="{{ loop.index0 }}">
+                            </td>
+                            <td>{{ item.tamano }}</td>
+                            <td>{{ item.ingredientes }}</td>
+                            <td>{{ item.cantidad }}</td>
+                            <td>${{ item.subtotal }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #ccc; padding: 20px;">
+                                Vacío.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="summary-buttons" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;">
+                    <button type="submit" name="accion" value="quitar" class="btn btn-quitar" onclick="syncData()">
+                        Quitar
+                    </button>
+                    <button type="submit" name="accion" value="terminar" class="btn btn-terminar" onclick="syncData()">
+                        Terminar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="sales-panel">
+            <div class="fieldset-style">
+                <span class="legend-text">Ventas del Día</span>
+                <div class="sales-details" style="max-height: 300px; overflow-y: auto; margin-top: 10px;">
+                    {% for venta in ventas_detalle_hoy %}
+                        <p style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 5px 0;">
+                            <strong>{{ venta.nombre }}</strong>: ${{ venta.total }}
+                        </p>
+                    {% endfor %}
+                </div>
+                <p class="final-total">Total: ${{ ventas_totales_hoy }}</p>  
+            </div>
+            
+            <a href="{{ url_for('reportes') }}" class="btn btn-agregar" style="text-decoration: none; display: block; text-align: center; margin-top: 15px; background-color: #5982c9;">
+                Ver Reportes Detallados
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

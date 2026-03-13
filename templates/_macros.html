@@ -1,0 +1,25 @@
+{% macro camposNuevos(field) %}
+<div class="macro-container">
+    {% if field.type == "BooleanField" %}
+        
+        <div class="checkbox-wrapper">
+            {{ field(**kwargs) | safe }}
+            <label class="macro-label">{{ field.label.text }}</label>
+        </div>
+    {% else %}
+        
+        <label class="macro-label">{{ field.label.text }}</label>
+        <div class="input-wrapper">
+            {{ field(**kwargs) | safe }}
+        </div>
+    {% endif %}
+
+    {% if field.errors %}
+        <div class="macro-errors">
+            {% for error in field.errors %}
+                <span style="color: red; font-size: 10px; display: block;">{{ error }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endmacro %}
